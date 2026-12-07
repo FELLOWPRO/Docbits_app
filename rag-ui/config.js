@@ -9,5 +9,5 @@ window.__RUNTIME_CONFIG__ = {
   API_BASE_URL: '',
   ALLOWED_API_HOSTS: 'dev.api.docbits.com,stage.api.docbits.com,api.docbits.com,us.api.docbits.com,localhost,test.developer.fellowpro.com',
   ALLOWED_PARENT_ORIGINS: 'https://dev.docbits.com',
-  DOCBITS_PRODUCT_NAME: 'DocBits RAG',
+  DOCBITS_PRODUCT_NAME: 'DocBits Company Brain',
 };

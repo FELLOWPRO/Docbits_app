@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- DocBits build: version=11.47.6; built=2026-11-30T10:08:45.132Z; buildId=f248fe601e755eb8 -->
+<!DOCTYPE html><!-- DocBits build: version=11.51.7; built=2026-12-05T22:44:16.894Z; buildId=919b1f2309008546 -->
 <html><head><title>DocBits App</title><meta charset=utf-8><meta name=description content="DocBits For Invoice Automation and AP Workflow"><meta name=format-detection content="telephone=no"><meta name=msapplication-tap-highlight content=no><meta name=viewport content="initial-scale=1,width=device-width"><meta http-equiv=Cache-Control content="no-cache, no-store, must-revalidate"><meta http-equiv=Pragma content=no-cache><meta http-equiv=Expires content=0><link rel=icon type=image/ico href=/images/favicon.ico><script src=/env-config.js></script><script>(function () {
         try {
           var required = ['APP_VUE_BRANCH', 'APP_VUE_STAGE'];
@@ -239,51 +239,29 @@
             function settle(p) {
               return Promise.resolve(p).catch(function () {});
             }
-            // A poisoned cookie (app host or its parent domain)
-            // is sent with every request and can wedge the boot; a normal
-            // profile keeps it while incognito starts clean. Expire every
-            // JS-visible cookie across each path/domain it could have been set
-            // with. HttpOnly cookies are out of reach by design; login lives in
-            // localStorage, so the user stays signed in. Mirrors
-            // clearBrowserCookies() in src/utils/LogoutUtil.ts (which can't be
-            // imported here: this runs before the bundle), plus parent domains.
+            // A poisoned cookie on the app's own host is sent with every
+            // request and can wedge the boot; a normal profile keeps it while
+            // incognito starts clean. Expire every JS-visible cookie across
+            // each path it could have been set with — host-only and on the app
+            // hostname only. The parent domain (e.g. .docbits.com) is shared
+            // with other DocBits apps and the auth service, so it is never
+            // written to. HttpOnly cookies are out of reach by design; login
+            // lives in localStorage, so the user stays signed in.
             try {
               var expiry = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
-              // __Secure-/__Host- prefixed cookies only accept a write that
-              // carries Secure; harmless for every other cookie on https.
-              var secure = location.protocol === 'https:' ? ';secure' : '';
-              var labels = location.hostname.split('.');
-              var domains = [''];
-              for (var d = 0; d < labels.length - 1; d++) {
-                var suffix = labels.slice(d).join('.');
-                domains.push(';domain=' + suffix, ';domain=.' + suffix);
-              }
+              var domains = ['', ';domain=' + location.hostname];
               var paths = ['/'];
               var acc = '';
               location.pathname.split('/').filter(Boolean).forEach(function (seg) {
                 acc += '/' + seg;
                 paths.push(acc);
               });
-              var names = [];
               document.cookie.split(';').forEach(function (cookie) {
                 var name = cookie.split('=')[0].trim();
-                if (name && names.indexOf(name) === -1) names.push(name);
-              });
-              // The culprit cookie is still unknown (CORE-6837): record the
-              // names (never values) so the next successful load reports them
-              // through the preboot error bridge.
-              if (names.length) {
-                buffer.push({
-                  type: 'error',
-                  message: '[preboot] mount recovery expired cookies: ' + names.join(', '),
-                  timestamp: Date.now(),
-                });
-                persist();
-              }
-              names.forEach(function (name) {
+                if (!name) return;
                 paths.forEach(function (p) {
                   domains.forEach(function (dom) {
-                    document.cookie = name + '=;' + expiry + ';path=' + p + dom + secure;
+                    document.cookie = name + '=;' + expiry + ';path=' + p + dom;
                   });
                 });
               });
@@ -324,13 +302,13 @@
         } catch (e) {
           // Never let instrumentation break the page.
         }
-      })();</script>  <script type="module" crossorigin src="/assets/index.CcxU37fW.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.D9N_CH1R.js">
-  <link rel="modulepreload" crossorigin href="/assets/api-config.B6B4iN7F.js">
-  <link rel="modulepreload" crossorigin href="/assets/app-core.CniL8ylZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/quasar.DkqqOud_.js">
-  <link rel="modulepreload" crossorigin href="/assets/vue-ecosystem.BVmYIune.js">
-  <link rel="stylesheet" crossorigin href="/assets/app-core.DURZYJZU.css">
-  <link rel="stylesheet" crossorigin href="/assets/quasar.DpBSkxuy.css">
-  <link rel="stylesheet" crossorigin href="/assets/index.5ChE-QlW.css">
+      })();</script>  <script type="module" crossorigin src="/assets/index.D28UJdLG.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.C2vP0Itn.js">
+  <link rel="modulepreload" crossorigin href="/assets/api-config.D-vmmyPg.js">
+  <link rel="modulepreload" crossorigin href="/assets/app-core.DTrnoo5C.js">
+  <link rel="modulepreload" crossorigin href="/assets/quasar.DMYk4u-4.js">
+  <link rel="modulepreload" crossorigin href="/assets/vue-ecosystem.D6IPESjd.js">
+  <link rel="stylesheet" crossorigin href="/assets/app-core.CCiALm0W.css">
+  <link rel="stylesheet" crossorigin href="/assets/quasar._P_4wfXa.css">
+  <link rel="stylesheet" crossorigin href="/assets/index.ByxYfuxJ.css">
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#027be3"><link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#027be3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="DocBits Dev"><link rel="apple-touch-icon" href="/icons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="167x167" href="/icons/apple-icon-167x167.png"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180x180.png"></head><body><div id=app-loading><style>#app-loading{z-index:9999;background-color:#fff;justify-content:center;align-items:center;width:100%;height:100%;display:flex;position:fixed;top:0;left:0}#app-loading svg{width:200px;height:200px}#app-loading g,#app-loading path{transform-box:view-box;transform-origin:250px 250px;animation:none}#app-loading g{animation-name:al-turn}#app-loading .a{animation-name:al-a}#app-loading .b{animation-name:al-b}@keyframes al-turn{25%{transform:rotate(0)}75%,to{transform:rotate(180deg)}}@keyframes al-a{25%,75%{transform:translate(-61px,61px)}}@keyframes al-b{25%,75%{transform:translate(61px,-61px)}}@media (prefers-reduced-motion:reduce){#app-loading g,#app-loading path{animation:none}}</style><svg viewBox="0 0 500 500" role=status aria-label=Loading... fill=#4e85a6><g><path class=a d="M250 5h215a30 30 0 0 1 30 30v215H372v-92a30 30 0 0 0-30-30H250z"/><path class=b d="M250 495H35a30 30 0 0 1-30-30V250h123v92a30 30 0 0 0 30 30h92z"/></g></svg></div><div id=q-app></div></body></html>
