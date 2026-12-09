@@ -1,0 +1,11 @@
+{
+  "version": "11.33.3",
+  "timestamp": "2026-12-09T14:59:58.470Z",
+  "buildTime": "2026-12-09T14:59:58.470Z",
+  "buildId": "410a7ecf46292dce",
+  "health": {
+    "status": "healthy",
+    "details": "Static assets served successfully",
+    "checked_at": "2026-12-09T14:59:58.470Z"
+  }
+}
