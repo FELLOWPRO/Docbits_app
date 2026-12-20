@@ -1,1 +1,1 @@
-dev-nova@64c625d230e52f35ab196cf3792749f63a9e53c0 (version 11.53.5) @ 2026-12-20T08:28:00Z
+dev-nova@6c0aa87d78fbb4727ddfb4cc75be9d1c3591fd5e (version 11.53.6) @ 2026-12-20T10:37:18Z
