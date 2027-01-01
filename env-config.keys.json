@@ -25,12 +25,6 @@
     ]
   },
   {
-    "key": "APP_VUE_CLIENT_SECRET",
-    "aliases": [
-      "VITE_APP_VUE_CLIENT_SECRET"
-    ]
-  },
-  {
     "key": "APP_VUE_RECAPTCHA_KEY",
     "aliases": [
       "VITE_APP_VUE_RECAPTCHA_KEY"
